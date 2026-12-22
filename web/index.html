@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tegucigalpa en 3D</title>
+<meta name="claude:search" content="Tegucigalpa y Comayagüela, Honduras, en 3D realista: imagen satelital, relieve, calles y edificios con datos abiertos de diciembre de 2026. Se vuela sobre la ciudad, se conduce o camina por sus calles, se busca, se trazan rutas y se mueve el sol sobre la silueta de los cerros para cambiar la hora. Una lista lleva a rarezas como la calle más empinada o las gradas más largas. Parecido a Google Earth o a un simulador de ciudad.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&family=Syne:wght@600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="escena" tabindex="0" aria-label="Vista 3D de Tegucigalpa. Arrastre para moverse."></canvas>
+<canvas id="rotulos" aria-hidden="true"></canvas>
+<div id="velo" aria-hidden="true"></div>
+
+<section id="carga">
+  <h1>Tegucigalpa</h1>
+  <p id="estado" role="status">Descargando la ciudad</p>
+  <div class="barra"><i id="avance"></i></div>
+</section>
+
+<header id="arriba">
+  <div id="buscador">
+    <input id="buscar" type="search" placeholder="Buscar una calle, colonia o lugar" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="resultados" aria-label="Buscar una calle, colonia o lugar">
+    <ul id="resultados" role="listbox" hidden></ul>
+  </div>
+  <nav id="rarezas" aria-label="Rarezas de la ciudad"></nav>
+</header>
+
+<div id="donde" aria-live="polite"><h2 id="d-nombre"></h2><p id="d-dato"></p></div>
+
+<aside id="ficha" hidden aria-live="polite"></aside>
+<aside id="capas" hidden>
+  <div class="cab"><h2>Capas</h2><button class="x" data-cierra="capas" aria-label="Cerrar capas">×</button></div>
+  <div id="otras"></div>
+  <div id="clases"></div>
+</aside>
+
+<dialog id="acerca">
+  <div class="cab"><h2>De dónde sale esta ciudad</h2><button class="x" id="cierra-acerca" aria-label="Cerrar">×</button></div>
+  <div id="texto"></div>
+</dialog>
+
+<div id="mandos" hidden>
+  <button data-t="ArrowLeft" aria-label="Izquierda">◀</button><button data-t="ArrowRight" aria-label="Derecha">▶</button>
+  <button data-t="ArrowDown" aria-label="Atrás">▼</button><button data-t="ArrowUp" aria-label="Adelante">▲</button>
+</div>
+
+<footer id="abajo">
+  <div id="cielo">
+    <i id="astro"><b id="hora-t"></b></i>
+    <svg id="cerros" preserveAspectRatio="none" aria-hidden="true"><path id="silueta"/></svg>
+    <input id="hora" type="range" min="0" max="23.75" step=".25" value="16" aria-label="Hora del día">
+  </div>
+  <div id="tierra">
+    <div id="modos" role="group" aria-label="Modo de recorrido">
+      <button data-m="volar" aria-pressed="true">Volar</button><button data-m="auto" aria-pressed="false">Conducir</button><button data-m="pie" aria-pressed="false">Caminar</button>
+    </div>
+    <div id="extra"><button id="ahora">Hora actual</button><button id="b-norte">Norte</button><button id="b-capas">Capas</button><button id="b-info">Datos</button></div>
+    <p id="credito">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps</a>, Microsoft, Google. Contiene datos Copernicus Sentinel 2026. Relieve: Mapzen / SRTM</p>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
