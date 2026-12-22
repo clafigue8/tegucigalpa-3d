@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&family=Syne:wght@600;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="escena" tabindex="0" aria-label="Vista 3D de Tegucigalpa. Arrastre para moverse."></canvas>
@@ -42,6 +41,7 @@
   <div id="texto"></div>
 </dialog>
 
+<svg id="volante" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#17191a99"/><path d="M-40-5C-24-7-18-14 0-14S24-7 40-5V6C24 6 17 12 8 18L6 41H-6L-8 18C-17 12-24 6-40 6Z" fill="#3b4043"/><circle r="42" fill="none" stroke="#f4f1ec" stroke-width="7"/><path d="M0-47V-37" stroke="#e0745a" stroke-width="7"/></svg>
 <div id="mandos" hidden>
   <button data-t="ArrowLeft" aria-label="Izquierda">◀</button><button data-t="ArrowRight" aria-label="Derecha">▶</button>
   <button data-t="ArrowDown" aria-label="Atrás">▼</button><button data-t="ArrowUp" aria-label="Adelante">▲</button>
@@ -57,7 +57,7 @@
     <div id="modos" role="group" aria-label="Modo de recorrido">
       <button data-m="volar" aria-pressed="true">Volar</button><button data-m="auto" aria-pressed="false">Conducir</button><button data-m="pie" aria-pressed="false">Caminar</button>
     </div>
-    <div id="extra"><button id="ahora">Hora actual</button><button id="b-norte">Norte</button><button id="b-capas">Capas</button><button id="b-info">Datos</button></div>
+    <div id="extra"><button id="b-vista" hidden>Ver desde afuera</button><button id="ahora">Hora actual</button><button id="b-norte">Norte</button><button id="b-capas">Capas</button><button id="b-info">Datos</button></div>
     <p id="credito">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps</a>, Microsoft, Google. Contiene datos Copernicus Sentinel 2026. Relieve: Mapzen / SRTM</p>
   </div>
 </footer>
